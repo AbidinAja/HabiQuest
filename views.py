@@ -228,11 +228,11 @@ class DashboardView(View):
                     pesan += "!"
 
                 if hasil.naik_level:
-                    pesan += f" 🎉 Hebat! Kamu naik ke Level {hasil.level_baru}!"
+                    pesan += f" Hebat! Kamu naik ke Level {hasil.level_baru}!"
 
                 if hasil.badge_baru:
                     nama_badge = ", ".join(b.nama for b in hasil.badge_baru)
-                    pesan += f" 🏆 Lencana baru terbuka: {nama_badge}!"
+                    pesan += f" Lencana baru terbuka: {nama_badge}!"
 
                 messages.success(request, pesan)
             except ValueError as e:

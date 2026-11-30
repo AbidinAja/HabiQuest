@@ -8,7 +8,7 @@
   <!-- Kolom Kiri: Koleksi Lencana -->
   <div>
     <div class="card">
-      <h2 class="card-title">🏆 Koleksi Lencana</h2>
+      <h2 class="card-title">Koleksi Lencana</h2>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -28,9 +28,9 @@
               <td style="font-size: 0.85rem;">{{ b.syarat }}</td>
               <td>
                 {% if b.terbuka %}
-                  <span class="tag-badge tag-unlocked">🔓 {{ b.status }}</span>
+                  <span class="tag-badge tag-unlocked">{{ b.status }}</span>
                 {% else %}
-                  <span class="tag-badge tag-locked">🔒 Terkunci</span>
+                  <span class="tag-badge tag-locked">Terkunci</span>
                 {% endif %}
               </td>
             </tr>
@@ -45,7 +45,7 @@
   <div>
     <!-- Grafik XP 7 Hari -->
     <div class="card">
-      <h2 class="card-title">📈 XP 7 Hari Terakhir</h2>
+      <h2 class="card-title">XP 7 Hari Terakhir</h2>
       <div class="chart-container">
         {% for col in grafik_xp %}
         <div class="chart-col">
@@ -74,7 +74,7 @@
 
     <!-- Riwayat Terbaru -->
     <div class="card">
-      <h2 class="card-title">📜 Riwayat Aktivitas Terbaru</h2>
+      <h2 class="card-title">Riwayat Aktivitas Terbaru</h2>
       {% if riwayat %}
       <div class="table-responsive">
         <table class="data-table">

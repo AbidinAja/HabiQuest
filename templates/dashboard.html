@@ -7,7 +7,7 @@
 <div class="level-banner">
   <div class="level-banner-top">
     <div>
-      <div class="level-title">Halo, {{ akun.nama }}! 🔥 Streak: {{ streak }} hari</div>
+      <div class="level-title">Halo, {{ akun.nama }}! Streak: {{ streak }} hari</div>
       <div class="xp-info">
         Level {{ level }} &bull; {{ xp_dalam_level }}/100 XP menuju level {{ level_selanjutnya }} (Total {{ xp_total }} XP)
       </div>
@@ -48,7 +48,7 @@
           <td><span class="tag-badge tag-jenis">{{ h.jenis }}</span></td>
           <td>
             {% if h.sudah_hari_ini %}
-              <span class="tag-badge tag-unlocked">✓ {{ h.status_hari_ini }}</span>
+              <span class="tag-badge tag-unlocked">{{ h.status_hari_ini }}</span>
             {% else %}
               <span class="tag-badge tag-locked">Belum</span>
             {% endif %}

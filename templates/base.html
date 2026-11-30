@@ -14,17 +14,17 @@
   <header class="app-header">
     <div class="container header-content">
       <div class="logo-area">
-        <h1>⚔️ HabiQuest</h1>
+        <h1>HabiQuest</h1>
         <p>Aplikasi Pelacak Kebiasaan Belajar Berbasis Gamifikasi</p>
       </div>
 
       {% if akun %}
       <div class="user-status-bar">
         {% if akun.get_peran == "Mahasiswa" %}
-          <span class="badge-pill pill-streak">🔥 Streak: {{ streak|default:akun.profil.streak }} hari</span>
-          <span class="badge-pill pill-level">⭐ Level {{ level|default:akun.profil.level }}</span>
+          <span class="badge-pill pill-streak">Streak: {{ streak|default:akun.profil.streak }} hari</span>
+          <span class="badge-pill pill-level">Level {{ level|default:akun.profil.level }}</span>
         {% else %}
-          <span class="badge-pill pill-level">🛡️ Admin</span>
+          <span class="badge-pill pill-level">Admin</span>
         {% endif %}
         <span><strong>{{ akun.nama }}</strong></span>
         <a href="{% url 'logout' %}" class="btn btn-outline btn-sm">Keluar</a>
@@ -40,20 +40,20 @@
       <ul class="nav-tabs">
         {% if akun.get_peran == "Mahasiswa" %}
           <li class="nav-tab-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
           </li>
           <li class="nav-tab-item {% if request.resolver_match.url_name == 'habits' %}active{% endif %}">
-            <a href="{% url 'habits' %}">🎯 Kelola Kebiasaan</a>
+            <a href="{% url 'habits' %}">Kelola Kebiasaan</a>
           </li>
           <li class="nav-tab-item {% if request.resolver_match.url_name == 'lencana' %}active{% endif %}">
-            <a href="{% url 'lencana' %}">🏆 Lencana & Statistik</a>
+            <a href="{% url 'lencana' %}">Lencana & Statistik</a>
           </li>
         {% else %}
           <li class="nav-tab-item {% if tab_aktif == 'pengguna' %}active{% endif %}">
-            <a href="{% url 'admin_panel' %}?tab=pengguna">👥 Kelola Pengguna</a>
+            <a href="{% url 'admin_panel' %}?tab=pengguna">Kelola Pengguna</a>
           </li>
           <li class="nav-tab-item {% if tab_aktif == 'badge' %}active{% endif %}">
-            <a href="{% url 'admin_panel' %}?tab=badge">🏅 Master Lencana</a>
+            <a href="{% url 'admin_panel' %}?tab=badge">Master Lencana</a>
           </li>
         {% endif %}
       </ul>

@@ -5,7 +5,7 @@ Proyek Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Obyek (IF 7D)**
 
 ---
 
-## 👥 Tim Penyusun
+## Tim Penyusun
 - **Laila Maghfiroh** (240411100006) — Class Akun, Mahasiswa, Admin; Autentikasi; DatabaseManager (`models.py`, `database.py`)
 - **Aisyah Salsabilah** (240411100029) — Class Habit dan turunannya, LogAktivitas, ProfilGamifikasi, Logika XP & Streak (`models.py`)
 - **Mochammad Zaenal Abidin** (240411100131) — Class Badge, Antarmuka Web Django (CBVs, URLs, Templates HTML/CSS), Pengujian & Dokumentasi (`views.py`, `urls.py`, `templates/`, `tests.py`)
@@ -14,7 +14,7 @@ Proyek Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Obyek (IF 7D)**
 
 ---
 
-## 🚀 Fitur Utama Sesuai Proposal
+## Fitur Utama Sesuai Proposal
 1. **Autentikasi & Otorisasi Pengguna (KF-01):**
    - Registrasi dan login mahasiswa dengan kata sandi ber-hash PBKDF2-HMAC-SHA256 + salt acak.
    - Akun Admin bawaan untuk pengelolaan sistem.
@@ -42,7 +42,7 @@ Proyek Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Obyek (IF 7D)**
 
 ---
 
-## 🏛️ Penerapan Konsep PBO
+## Penerapan Konsep PBO
 
 | Konsep PBO | Penerapan dalam Proyek |
 |---|---|
@@ -54,7 +54,7 @@ Proyek Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Obyek (IF 7D)**
 
 ---
 
-## 🛠️ Kebutuhan Sistem & Teknologi
+## Kebutuhan Sistem & Teknologi
 - **Bahasa Pemrograman:** Python 3.10+ (atau Python 3.13)
 - **Web Framework:** Django 5.1+ (menggunakan arsitektur MVT & Class-Based Views)
 - **Basis Data:** SQLite melalui modul standar `sqlite3`
@@ -63,7 +63,7 @@ Proyek Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Obyek (IF 7D)**
 
 ---
 
-## 💻 Cara Menjalankan Aplikasi
+## Cara Menjalankan Aplikasi
 
 ### 1. Instalasi Dependensi
 Pastikan Python 3.10+ sudah terpasang, lalu pasang dependensi proyek:
@@ -101,7 +101,7 @@ python manage.py test
 
 ---
 
-## 📁 Struktur Direktori
+## Struktur Direktori
 ```text
 Tugas Akhir/
 ├── habiquest.db        # Basis data SQLite lokal
