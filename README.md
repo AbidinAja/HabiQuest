@@ -90,7 +90,7 @@ Buka browser dan akses: **`http://127.0.0.1:8000/`**
   - Buat akun baru langsung melalui tab **Daftar** pada halaman Login.
 
 ### 4. Menjalankan Pengujian Unit (Unit Tests)
-Jalankan seluruh pengujian (logika PBO, enkapsulasi, polimorfisme, gamifikasi, basis data, dan Django CBVs):
+Jalankan seluruh pengujian unit logika PBO, enkapsulasi, polimorfisme, gamifikasi, basis data SQLite, dan Django Class-Based Views:
 ```bash
 python tests.py
 ```
@@ -98,6 +98,51 @@ atau:
 ```bash
 python manage.py test
 ```
+Seluruh 36 pengujian unit akan dieksekusi secara otomatis dengan status kelulusan (OK).
+
+---
+
+## Panduan Skenario Pengujian Fitur Antarmuka (Live UI Testing)
+
+Berikut adalah panduan pengujian alur antarmuka web secara langsung di peramban (browser) untuk memastikan seluruh fitur berjalan sesuai proposal:
+
+### Skenario 1: Autentikasi & Registrasi (KF-01 / Sketsa 1)
+1. Buka alamat `http://127.0.0.1:8000/` pada peramban. Sistem otomatis mengarahkan ke halaman `/login/`.
+2. Klik tab **Daftar**, masukkan nama lengkap, email, dan kata sandi minimal 6 karakter.
+3. Klik tombol **Buat Akun Mahasiswa**. Sistem akan melakukan hashing kata sandi (PBKDF2-HMAC-SHA256 ber-salt) dan langsung mengarahkan pengguna ke halaman Dashboard Mahasiswa.
+
+### Skenario 2: Manajemen Kebiasaan Belajar (KF-02 / Sketsa 3)
+1. Klik menu tab **Kelola Kebiasaan** (`/habits/`).
+2. Tambahkan 3 variasi kebiasaan sesuai subclass pada proposal:
+   - *Belajar (durasi)*: Masukkan nama kebiasaan (contoh: Membaca Modul PBO), pilih jenis *Belajar (durasi)*, tentukan target mingguan, lalu klik **+ Tambah**.
+   - *Harian (checklist)*: Masukkan nama kebiasaan (contoh: Review Catatan Kuliah), pilih jenis *Harian (checklist)*, lalu klik **+ Tambah**.
+   - *Target Jumlah*: Masukkan nama kebiasaan (contoh: Latihan Soal Kuis), pilih jenis *Target jumlah*, lalu klik **+ Tambah**.
+3. Pastikan ketiga kebiasaan tampil di tabel dengan aturan XP masing-masing.
+4. Klik tombol **Ubah** pada salah satu kebiasaan, ubah nama atau target mingguan, lalu simpan untuk memastikan fitur pembaruan bekerja.
+
+### Skenario 3: Pencatatan Aktivitas & Perhitungan Gamifikasi (KF-03, KF-04 / Sketsa 2)
+1. Kembali ke menu tab **Dashboard** (`/dashboard/`).
+2. Klik tombol **Catat Selesai** pada masing-masing kebiasaan:
+   - *Kebiasaan Belajar*: Masukkan durasi belajar dalam menit (contoh: 60 menit menghasilkan 12 XP).
+   - *Kebiasaan Harian*: Klik simpan (checklist harian bernilai 10 XP per hari dan dibatasi satu kali sehari).
+   - *Kebiasaan Target Jumlah*: Masukkan jumlah unit (contoh: 40 soal menghasilkan 80 XP).
+3. Periksa banner profil atas: persentase bilah progres bertambah, streak aktif bertambah, dan level otomatis naik ke tingkat berikutnya setiap kelipatan 100 XP.
+
+### Skenario 4: Koleksi Lencana & Statistik 7 Hari (KF-05, KF-06 / Sketsa 4)
+1. Klik menu tab **Lencana & Statistik** (`/lencana/`).
+2. Periksa tabel **Koleksi Lencana**: lencana yang memenuhi ambang total XP (seperti *Langkah Pertama* atau *Pemula Tangguh*) otomatis berstatus *Terbuka* beserta tanggal pencapaiannya.
+3. Periksa panel **XP 7 Hari Terakhir**: grafik batang visual menampilkan riwayat perolehan XP harian dengan penanda warna khusus untuk hari ini.
+4. Periksa tabel **Riwayat Aktivitas Terbaru**: mencatat histori tanggal, nama kebiasaan, nilai, dan perolehan XP.
+
+### Skenario 5: Panel Admin & Polimorfisme Login (KF-07)
+1. Klik tombol **Keluar** di pojok kanan atas untuk logout.
+2. Pada halaman login, masukkan kredensial Administrator:
+   - Email: `admin@habiquest.local`
+   - Kata Sandi: `admin123`
+3. Klik **Masuk ke HabiQuest**. Melalui prinsip polimorfisme, sistem otomatis mengenali jenis akun Admin dan mengarahkannya ke rute `/admin-panel/`.
+4. Pada tab **Kelola Pengguna**: periksa daftar akun mahasiswa yang terdaftar, level, serta total XP mereka.
+5. Pada tab **Master Lencana**: lihat master lencana yang ada, lalu coba formulir penambahan master lencana baru (tipe streak atau XP) dan pastikan tersimpan ke basis data.
+6. Klik tombol **Keluar** untuk mengakhiri sesi pengujian Admin.
 
 ---
 
